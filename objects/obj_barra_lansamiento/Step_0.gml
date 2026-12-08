@@ -3,7 +3,7 @@ var _presionado = keyboard_check_pressed(vk_space);
 #endregion
 #region Obtener potencia y precision/ comportamiento de la barra
 
-if(_presionado == true){
+if(_presionado == true and global.lansamiento_confirmado == false){
 	
 	_potencia = ((_indicador_x - _barra_x) / (_barra_ancho - _indicador_ancho)) * 11;
 	_potencia = clamp(_potencia, 0, 11);
@@ -11,31 +11,31 @@ if(_presionado == true){
 	if(_potencia < 3){
 		
 		_calidad = "Weak"
-		_presicion = 0.65;
+		_presicion = 1.75;
 		
 	}
 	else if(_potencia < 7){
 		
 		_calidad = "Normal"
-		_presicion = 0.90
+		_presicion = 1.85
 		
 	}	
 	else if(_potencia < 9){
 		
 		_calidad = "Good"
-		_presicion = 1.10
+		_presicion = 1.91
 		
 	}
 	else if(_potencia < 10.5){
 		
 		_calidad = "Excellent"
-		_presicion = 1.40
+		_presicion = 1.95
 		
 	}
 	else{
 		
 		_calidad = "CRACKED 11"
-		_presicion = 1.90
+		_presicion = 1.995
 		
 	}
 
@@ -55,8 +55,8 @@ if(_presionado == true){
 }
 else{
 	
-	var _limite_izq = _barra_x; 
 	var _limite_der = _barra_x + _barra_ancho - _indicador_ancho;
+	var _limite_izq = _barra_x; 
 	
 	_indicador_x += _indicador_spd * (delta_time / 1000000) * _indicador_direccion;
 	
@@ -67,6 +67,7 @@ else{
 		
 	}
 	else if (_indicador_x <= _limite_izq){
+		
 		_indicador_x = _limite_izq;
 		_indicador_direccion = 1;
 		
