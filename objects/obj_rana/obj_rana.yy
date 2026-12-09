@@ -9,8 +9,8 @@
   "name":"obj_rana",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objetos",
-    "path":"folders/Objetos.yy",
+    "name":"Rana",
+    "path":"folders/Objetos/Rana.yy",
   },
   "parentObjectId":null,
   "persistent":false,

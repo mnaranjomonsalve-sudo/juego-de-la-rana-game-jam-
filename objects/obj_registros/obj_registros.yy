@@ -10,8 +10,8 @@
   "name":"obj_registros",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objetos",
-    "path":"folders/Objetos.yy",
+    "name":"Registros",
+    "path":"folders/Objetos/Registros.yy",
   },
   "parentObjectId":null,
   "persistent":false,

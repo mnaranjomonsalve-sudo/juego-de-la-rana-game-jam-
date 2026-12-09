@@ -10,8 +10,8 @@
   "name":"obj_barra_lansamiento",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objetos",
-    "path":"folders/Objetos.yy",
+    "name":"Barra",
+    "path":"folders/Objetos/Barra.yy",
   },
   "parentObjectId":null,
   "persistent":false,
