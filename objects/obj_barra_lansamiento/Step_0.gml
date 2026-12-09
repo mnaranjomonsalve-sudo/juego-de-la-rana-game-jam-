@@ -11,31 +11,30 @@ if(_presionado == true and global.lansamiento_confirmado == false){
 	if(_potencia < 3){
 		
 		_calidad = "Weak"
-		_presicion = 1.75;
+		_presicion = 2.3;
 		
 	}
 	else if(_potencia < 7){
 		
 		_calidad = "Normal"
-		_presicion = 1.85
+		_presicion = 3.4
 		
 	}	
 	else if(_potencia < 9){
 		
 		_calidad = "Good"
-		_presicion = 1.91
-		
+		_presicion = 3.5
 	}
 	else if(_potencia < 10.5){
 		
 		_calidad = "Excellent"
-		_presicion = 1.95
+		_presicion = 3.6
 		
 	}
 	else{
 		
 		_calidad = "CRACKED 11"
-		_presicion = 1.995
+		_presicion = 3.7
 		
 	}
 
@@ -55,21 +54,13 @@ if(_presionado == true and global.lansamiento_confirmado == false){
 }
 else{
 	
-	var _limite_der = _barra_x + _barra_ancho - _indicador_ancho;
-	var _limite_izq = _barra_x; 
+	var _limite = _barra_x + _barra_ancho - _indicador_ancho;
 	
-	_indicador_x += _indicador_spd * (delta_time / 1000000) * _indicador_direccion;
+	_indicador_x += _indicador_spd * (delta_time / 1000000);
 	
-	if (_indicador_x >= _limite_der){
+	if (_indicador_x >= _limite){
 		
-		_indicador_x = _limite_der;
-		_indicador_direccion = -1;
-		
-	}
-	else if (_indicador_x <= _limite_izq){
-		
-		_indicador_x = _limite_izq;
-		_indicador_direccion = 1;
+		_indicador_x = _barra_x;
 		
 	}
 	

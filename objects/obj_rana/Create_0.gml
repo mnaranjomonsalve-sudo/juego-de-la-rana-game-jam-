@@ -1,3 +1,4 @@
+
 #region Animaciones
 
 _animacion_idle = spr_rana_idle;
@@ -22,6 +23,7 @@ image_speed = 1;
 #macro FASE_SALTO 2
 #macro FASE_CAIDA 3
 #macro FASE_ATERRISASR 4
+#macro FASE_SALTO_EXTRA 5
 
 _estado_rana = FASE_IDLE;
 
@@ -30,7 +32,7 @@ _estado_rana = FASE_IDLE;
 
 #region Estadisticas de la rana
 
-global._fuerza = 700; // Velocidad inicial (px/s)
+global._fuerza = 500; // Velocidad inicial (px/s)
 global._elasticidad = 1; // Efecto de la precision
 global._aerodinamica = 4; // Reduce la resistencia del aire
 global._saltos_estra = 0; // Saltos adicionales disponibles
@@ -41,7 +43,7 @@ global._saltos_estra = 0; // Saltos adicionales disponibles
 #region configuracion isica
 
 _gravedad = 900; // gravedad
-_salto_extra = 0.60; // Fuerza conservada por cada salto adicional
+_salto_extra = 0.90; // Fuerza conservada por cada salto adicional
 
 _velocidad_y = 0;
 _fuerza_inicial = 0;

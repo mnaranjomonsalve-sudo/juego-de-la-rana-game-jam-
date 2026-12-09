@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_fondo_estanque",
   "bboxMode":0,
-  "bbox_bottom":1079,
+  "bbox_bottom":9999,
   "bbox_left":0,
   "bbox_right":809,
   "bbox_top":0,
@@ -16,7 +16,7 @@
   ],
   "gridX":64,
   "gridY":64,
-  "height":1080,
+  "height":10000,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"622a58d5-1f8e-4b57-9d88-df403815433c","blendMode":0,"displayName":"default","isLocked":false,"name":"622a58d5-1f8e-4b57-9d88-df403815433c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},

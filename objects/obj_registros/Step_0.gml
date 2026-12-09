@@ -1,0 +1,61 @@
+#region Actualizar el alfa
+
+if(_bonus == false){
+
+    image_alpha = 0.25;
+
+}
+else{
+
+    image_alpha = 1;
+
+}
+
+#endregion
+#region verificar si la rana sobrepasa la altura
+
+if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
+	
+	var _altura_rana = obj_rana.y + (sprite_get_height(obj_rana.sprite_index) / 2);
+	
+	if(_altura_rana < y and _dar == true){
+		
+		if(_bonus == true){
+			
+			global._moscas += _valor + floor(_valor * 0.5)
+			_bonus = false;
+			_dar = false;
+			
+			show_debug_message("moscas: " + string(global._moscas))
+			
+		}
+		else{
+			
+			global._moscas += _valor;
+			_dar = false;
+			
+			show_debug_message("moscas: " + string(global._moscas))
+			
+		}
+		
+	}
+	
+}
+else if(global.lansamiento_confirmado == false){
+	
+	_dar = true;
+	
+}
+
+
+#endregion
+
+if(PRUEBA){
+	
+	if(keyboard_check_pressed(ord("G"))){
+		
+		_bonus = true;
+		
+	}
+	
+}

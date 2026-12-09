@@ -1,13 +1,9 @@
-
 #region Actualizar tiempo
 
 var _dt = delta_time / 1000000;
 
 #endregion
-
-
 #region Maquina de estados
-
 switch(_estado_rana){
 
     case FASE_IDLE:
@@ -30,12 +26,14 @@ switch(_estado_rana){
             var _presicion = global.lansamiento_presicion;
 
             var _elasticidad = max(0.1, 1 + ((_presicion - 1) * global._elasticidad));
+			
+			var _potencia_salto = 0.30 + (0.70 * (_potencia / 11)); // Conserva minimo el 30% de fuerza para cuando se falla a la barra
 
             _fuerza_inicial = global._fuerza * (_potencia / 11) * _elasticidad; // Calcular fuerza inicial
-            _resistencia_aire = 1 / max(global._aerodinamica, 0.1); // Calcular resistencia
+			_fuerza_inicial = global._fuerza * _potencia_salto * _elasticidad; // Calcular fuerza inicial
 
             _velocidad_y = 0;
-            _saltos_extra = global._saltos_estra;
+            _saltos_restantes = global._saltos_estra;
 
             //global.lansamiento_confirmado = false;
             //global.vuelo_completado = false;
@@ -86,8 +84,8 @@ switch(_estado_rana){
 			
 		}
 		
-		#endregion
-		#region Logica del salto
+	   #endregion
+	   #region Logica del salto
 		
         _velocidad_y *= exp(-_resistencia_aire * _dt); // Aplicar resistencia del aire
         _velocidad_y += _gravedad * _dt; // Aplicar gravedad
@@ -97,14 +95,8 @@ switch(_estado_rana){
         if(_velocidad_y >= 0){
 
             if(_saltos_restantes > 0){
-
-                _saltos_restantes --;
-
-                var _fuerza_extra = _fuerza_inicial * _salto_extra; // Calcular fuerza adicional
-
-                _velocidad_y -= _fuerza_extra; // Aplicar impulso automatico
-
-                if(_velocidad_y >= 0){ _estado_rana = FASE_CAIDA;}
+				
+				_estado_rana = FASE_SALTO_EXTRA
 
             }
             else{
@@ -118,77 +110,108 @@ switch(_estado_rana){
 		#endregion
 
     break;
+	
+	case FASE_SALTO_EXTRA:
+	
+	#region Seleccionar animacion
+		
+    if(sprite_index != _animacion_preparar){ 
+		
+		sprite_index = _animacion_preparar; 
+		image_index = 0; 
+		image_speed = 1; 
+			
+	} 
+		
+	#endregion
+	#region hace los multiples saltos al terminar la animacion
+    if(image_index >= image_number - 1){
+		
+		image_speed = 0;
+		if(sprite_index != _animacion_salto){sprite_index = _animacion_salto}
+		
+		_saltos_restantes --;
 
+        var _fuerza_extra = _fuerza_inicial * _salto_extra; // Calcular fuerza adicional
+
+        _velocidad_y -= _fuerza_extra; // Aplicar impulso automatico
+		
+		_estado_rana = FASE_SALTO;
+
+    }
+	#endregion
+	break;
 
     case FASE_CAIDA:
 
-        #region Seleccionar animacion	
+    #region Seleccionar animacion	
 			   
-        if(sprite_index != _animacion_caer){ 
-			
-			sprite_index = _animacion_caer; 
-			image_index = 0; 
-			image_speed = 1; 
-			
-		}
-        
-		#endregion
-		#region Logica de caida
-        _velocidad_y *= exp(-_resistencia_aire * _dt); // Aplicar resistencia del aire
-        _velocidad_y += _gravedad * _dt; // Aplicar gravedad
-
-        y += _velocidad_y * _dt; // Actualizar posicion
-
-        if(y >= _inicio_y){
-
-            y = _inicio_y;
-            _velocidad_y = 0;
-
-            _estado_rana = FASE_ATERRISASR;
-
-        }
+    if(sprite_index != _animacion_caer){ 
 		
-		#endregion
+		sprite_index = _animacion_caer; 
+		image_index = 0; 
+		image_speed = 1; 
+			
+	}
+        
+	#endregion
+	#region Logica de caida
+    
+	_velocidad_y *= exp(-_resistencia_aire * _dt); // Aplicar resistencia del aire
+    _velocidad_y += _gravedad * _dt; // Aplicar gravedad
+
+    y += _velocidad_y * _dt; // Actualizar posicion
+
+    if(y >= _inicio_y){
+		
+		y = _inicio_y;
+        _velocidad_y = 0;
+
+        _estado_rana = FASE_ATERRISASR;
+
+    }
+		
+	#endregion
 
     break;
-
-
     case FASE_ATERRISASR:
 	
-	    #region Seleccionar animacion	
+	#region Seleccionar animacion	
 		
-        if(sprite_index != _animacion_aterrisar){ 
+    if(sprite_index != _animacion_aterrisar){ 
+		
+		sprite_index = _animacion_aterrisar; 
+		image_index = 0; 
+		image_speed = 1;
 			
-			sprite_index = _animacion_aterrisar; 
-			image_index = 0; 
-			image_speed = 1;
+	}
+		
+	#endregion
+	#region reinicia al aterrisar
+    
+	if(image_index >= image_number - 1){
+		
+		image_speed = 0;
+		
+		//global.vuelo_completado = true;
+		global.lansamiento_confirmado = false;
 			
+		with(obj_barra_lansamiento){
+			
+			_indicador_x = _barra_x;
+			_indicador_direccion = 1;
+			
+			_potencia = 0;
+			_calidad = "";
+			_presicion = 1;
+				
 		}
 		
-		#endregion
-		#region 
-        if(image_index >= image_number - 1){
-
-            image_speed = 0;
-
-            //global.vuelo_completado = true;
-			global.lansamiento_confirmado = false;
-			
-			with(obj_barra_lansamiento){
-				
-				_indicador_x = _barra_x;
-				_indicador_direccion = 1;
-				
-				_potencia = 0;
-				_calidad = "";
-				_presicion = 1;
-				
-			}
+		_estado_rana = FASE_IDLE;
 		
-            _estado_rana = FASE_IDLE;
-
-        }
-
+	}
+	
+	#endregion
     break;
 
 }
