@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Sprite",
-    "path":"folders/Sprite.yy",
+    "name":"Menu",
+    "path":"folders/Sprite/Menu.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
