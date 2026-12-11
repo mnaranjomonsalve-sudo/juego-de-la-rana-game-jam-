@@ -18,7 +18,7 @@ _indicador_y = 880; // y del indicador 830
 _indicador_ancho = sprite_get_width(spr_indicador_lansamiento);
 _indicador_alto = sprite_get_height(spr_indicador_lansamiento);
 
-_indicador_spd = 1009;
+global._indicador_spd = 1009;
 
 // 1 derecha
 // -1 izquerda 

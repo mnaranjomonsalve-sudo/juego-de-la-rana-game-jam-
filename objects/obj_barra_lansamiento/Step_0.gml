@@ -1,5 +1,5 @@
 #region Detectar cuando se pulsa espacio 
-var _presionado = keyboard_check_pressed(vk_space);
+var _presionado = keyboard_check_pressed(vk_space) or keyboard_check_pressed(ord("Z"));
 #endregion
 #region Obtener potencia y precision/ comportamiento de la barra
 
@@ -56,7 +56,7 @@ else{
 	
 	var _limite = _barra_x + _barra_ancho - _indicador_ancho;
 	
-	_indicador_x += _indicador_spd * (delta_time / 1000000);
+	_indicador_x += global._indicador_spd * (delta_time / 1000000);
 	
 	if (_indicador_x >= _limite){
 		

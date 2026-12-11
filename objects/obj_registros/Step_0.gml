@@ -1,3 +1,5 @@
+if(!instance_exists(obj_rana)){exit;}
+
 #region Actualizar el alfa
 
 if(_bonus == false){
@@ -22,7 +24,7 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 		
 		if(_bonus == true){
 			
-			global._moscas += _valor + floor(_valor * 0.5)
+			global._moscas += _valor + floor(_valor * global.efecto_bonus) + global.moscas_extra;
 			_bonus = false;
 			_dar = false;
 			
@@ -31,7 +33,7 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 		}
 		else{
 			
-			global._moscas += _valor;
+			global._moscas += _valor + global.moscas_extra;
 			_dar = false;
 			
 			show_debug_message("moscas: " + string(global._moscas))

@@ -28,7 +28,7 @@ for(var i = 1; i < ds_list_size(global._registros) - 1; i ++){
 
     var _instancia = instance_create_layer(0, _registro, "instance_registros", obj_registros);
 	
-    _instancia._valor = 5 * i;
+    _instancia._valor = 6 * i;
 
 }
 

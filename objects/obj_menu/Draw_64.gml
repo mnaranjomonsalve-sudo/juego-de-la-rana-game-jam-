@@ -1,52 +1,132 @@
 if(_menu == true){
+	
+	#region Varible locales
 
 	var _ancho_marco = 85;
-	var _altura_moscas = 120
+	var _altura_moscas_total = 120
 	var _ancho_mosca = sprite_get_width(spr_moscas_individual);
 	
 	var x_marco = 66;
-	var x_fuerza = 111;
-	var x_elasticidad = 281
-	var x_aherodinamica = 451
-	var x_saltosextra = 621
-	var x_regenerar_bonus = 366
-	var x_recolector = 196;
-	var x_reflejos = 536;
+	var y_marco_principal = 112
+	var y_marco_descripcion = 712;
 	
-	var _altura_fila1 = 290
-	var _altura_fila1_txt = 379;
-	var _altura_fila2 = 475
+	var _x = 111;
+	var _diferencia = 170;
+	var _y = 290;
 	
-	#region dibuja los graficos
+	var _moscas = string(global._moscas);
+	var _sprite_whidth = sprite_get_width(spr_moscas)
+	var _sprite_heigth = sprite_get_height(spr_moscas)
 	
-	draw_sprite_ext(sprite_index, image_index, x_marco, 112, _ancho_marco, 106.25, image_angle, image_blend, image_alpha);
-	draw_sprite_ext(sprite_index, image_index, x_marco, 712, _ancho_marco, 31.25, image_angle, image_blend, image_alpha);
+	var _color = c_white;
 	
-	draw_sprite(spr_moscas, 0, 70, _altura_moscas); // moscas totales
-	
-	draw_sprite(spr_mejoras_fuerza, 0, x_fuerza, _altura_fila1); // fuerza
-	   draw_sprite(spr_moscas_individual, 0, x_fuerza, _altura_fila1 + sprite_get_height(spr_mejoras_fuerza) + 1)
-	
-	draw_sprite(spr_mejoras_elasticidad, 0, x_elasticidad, _altura_fila1); // elasticidad
-		draw_sprite(spr_moscas_individual, 0, x_elasticidad, _altura_fila1 + sprite_get_height(spr_mejoras_fuerza) + 1)
-	
-	draw_sprite(spr_mejoras_aherodinamica, 0, x_aherodinamica, _altura_fila1); // aerodinamica
-		draw_sprite(spr_moscas_individual, 0, x_aherodinamica, _altura_fila1 + sprite_get_height(spr_mejoras_fuerza) + 1)
-	
-	draw_sprite(spr_mejoras_saltosextra, 0, x_saltosextra, _altura_fila1); // saltos extra
-		draw_sprite(spr_moscas_individual, 0, x_saltosextra, _altura_fila1 + sprite_get_height(spr_mejoras_fuerza) + 1)
-	
-	draw_sprite(spr_mejoras_bonus, 0, x_regenerar_bonus, _altura_fila2) // regneracion de bonus
-		draw_sprite(spr_moscas_individual, 0, x_regenerar_bonus, _altura_fila2 + sprite_get_height(spr_mejoras_fuerza) + 1)
-		
-	draw_sprite(spr_mejoras_moscas, 0, x_recolector, _altura_fila2); // Recolector de moscas
-	    draw_sprite(spr_moscas_individual, 0, x_recolector, _altura_fila2 + sprite_get_height(spr_mejoras_moscas) + 1);
-	
-	draw_sprite(spr_mejoras_barra, 0, x_reflejos, _altura_fila2); // Reflejos
-	    draw_sprite(spr_moscas_individual, 0, x_reflejos, _altura_fila2 + sprite_get_height(spr_mejoras_barra) + 1);
-	 
 	#endregion
-	#region Dibuja los textos
+	#region Dibuja los graficos
+	
+	#region Dibuja el recuadro donde estara la tienda
+	
+	draw_sprite_ext(sprite_index, image_index, x_marco, y_marco_principal, _ancho_marco, 106.25, image_angle, image_blend, image_alpha); // Dibuja la el marco de la tienda
+	draw_sprite_ext(sprite_index, image_index, x_marco, y_marco_descripcion, _ancho_marco, 31.25, image_angle, image_blend, image_alpha); // Dibuja la seccion de los textos
+	
+	#endregion
+	#region Dibuja y escribe el dinero total
+
+	draw_sprite(spr_moscas, 0, 70, _altura_moscas_total); // moscas totales
+	
+	draw_set_color(c_white);
+    draw_set_halign(fa_left);
+	draw_set_font(fon_txt_bold);
+	
+	draw_text(70 + _sprite_whidth + 8, _altura_moscas_total + (_sprite_heigth - string_height(_moscas)), _moscas)
+	
+	#endregion
+	
+	#region Dibujar mejoras
+	
+	for(var i = 0; i < 2; i++){
+		for(var j = 0; j < 4; j++){
+			
+			#region locales
+			
+			var _mejora = _mejoras[i][j];
+			var _sprite = _mejora[SPRITE];
+			var _precio_txt = string(_mejora[PRECIO]);
+			var _nivel_txt = string(_mejora[NIVEL]);
+			var _descripcion = _mejora[DESCRIPCION];
+			var _indice = _mejora[INDICE];
+			var _nivel_max = _mejora[NIVL_MAX];
+			var _alpha = 1
+			
+			#endregion
+			#region decide el color de la mejora en base a su nivel (amarillo, nivel max) tambien decide si su nivel se escribira por el numero o por MAX si esta su maximo nivel
+			
+			if(_mejora[NIVEL] >= _nivel_max){_color = c_yellow; _nivel_txt = "MAX"}
+			else{_color = c_white}
+			draw_set_color(_color);
+			
+			#endregion
+			#region Si es la mejora que reativa los bonus, decide cual sera su alfa, 1 si hay alguna mejora sin bonus, y 0.5 si todas tienen bonus
+			
+			if(_indice == RECUPERAR_BONUS){
+				
+				var _todos = true;
+				
+				with(obj_registros){if(_bonus == false){_todos = false;}}
+				if(_todos = true){_alpha = 0.5}
+								
+			}
+			
+			#endregion
+			#region Calcula el x de cada mejora
+			
+			_x = 111 + (j * _diferencia);
+			
+			#endregion
+			#region Dibuja el esprite de la mejora con el color y el alpha correspondientes
+			
+			draw_sprite_ext(_sprite, 0, _x, _y, image_xscale, image_yscale, image_angle, _color, _alpha);
+			
+			#endregion
+			#region Calcula laaltura de las moscas
+			
+			var _altura_mosca = _y + sprite_get_height(_sprite) + 1;
+			
+			#endregion
+			#region Dibuja la mosca que indica el precio y escribe el precio
+			
+			draw_sprite(spr_moscas_individual, 0, _x, _altura_mosca);
+			draw_text(_x + _ancho_mosca, _altura_mosca, _precio_txt);
+			
+			#endregion
+			#region Escribe el nivel sol y solo si no es la mejora de recuperar los bonus (esa no tiene nivel, solo sube el precio)
+			
+			if(_indice != RECUPERAR_BONUS){draw_text(_x + _ancho_mosca, _altura_mosca + string_height(_precio_txt), "Nvl: " + _nivel_txt);}
+			
+			#endregion
+			#region Dibuja el marco que indica cual es la mejora selecionada
+			
+			if(_fila_actual == i + 1 and _columna_actual == j){
+				
+				draw_set_colour(c_white);
+				draw_sprite(spr_marco_seleccion, 0, _x, _y);
+				draw_text(x_marco + 8, y_marco_descripcion + 8, _descripcion);
+				
+			}
+			
+			#endregion
+			
+		}
+		
+		_y += 185;
+		
+	}
+	
+	#endregion
+	
+	#endregion
+	#region Dibuja el titulo
+	
+	#region Escribe el titulo de la tienda
 	
 	draw_set_color(c_yellow)
 	draw_set_halign(fa_center);
@@ -56,35 +136,9 @@ if(_menu == true){
 	
 	draw_text(_centro_display, 50, "SHOP")
 	
-	draw_set_color(c_white);
-    draw_set_halign(fa_left);
-	draw_set_font(fon_txt_bold);
-	
-	var _moscas = string(global._moscas);
-	var _sprite_whidth = sprite_get_width(spr_moscas)
-	var _sprite_heigth = sprite_get_height(spr_moscas)
-	
-	draw_text(70 + _sprite_whidth + 8, _altura_moscas + (_sprite_heigth - string_height(_moscas)), _moscas)
-	
-	draw_text(x_fuerza + _ancho_mosca, _altura_fila1_txt, string(_precios_fuerza)); // Fuerza
-	
-  	draw_text(x_elasticidad + _ancho_mosca, _altura_fila1_txt, string(_precios_elasticidad));	// Elasticidad
-	
-	draw_text(x_aherodinamica + _ancho_mosca, _altura_fila1_txt, string(_precios_aerodinamica)); // Aerodinamica
-	
-	draw_text(x_saltosextra + _ancho_mosca, _altura_fila1_txt, string(_precios_saltosextra)); // Saltos extra
-	
-	draw_text(x_regenerar_bonus + _ancho_mosca, 564, string(_precios_recuperabonus)); // Bonus
-	
-	draw_text(x_recolector + _ancho_mosca, 564, string(_precios_recolector)); // Recolector
-
-    draw_text(x_reflejos + _ancho_mosca, 564, string(_precios_reflejos)); // Reflejos
+	#endregion
 	
 	#endregion
 
-	
-	draw_set_halign(fa_right);
-	
-	#endregion
 	
 }

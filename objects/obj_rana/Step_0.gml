@@ -26,6 +26,7 @@ switch(_estado_rana){
             var _presicion = global.lansamiento_presicion;
 
             var _elasticidad = max(0.1, 1 + ((_presicion - 1) * global._elasticidad));
+			_resistencia_aire = 1 / max(global._aerodinamica, 0.1); // Calcular resistencia del aire
 			
 			var _potencia_salto = 0.30 + (0.70 * (_potencia / 11)); // Conserva minimo el 30% de fuerza para cuando se falla a la barra
 

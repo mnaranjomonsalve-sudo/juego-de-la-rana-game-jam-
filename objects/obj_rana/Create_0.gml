@@ -32,9 +32,9 @@ _estado_rana = FASE_IDLE;
 
 #region Estadisticas de la rana
 
-global._fuerza = 400; // Velocidad inicial (px/s)
+global._fuerza = 450; // Interviene en la velocidad inicial
 global._elasticidad = 1; // Efecto de la precision
-global._aerodinamica = 4; // Reduce la resistencia del aire
+global._aerodinamica = 1; // Reduce la resistencia a la _gravedad
 global._saltos_estra = 0; // Saltos adicionales disponibles
 
 #endregion
