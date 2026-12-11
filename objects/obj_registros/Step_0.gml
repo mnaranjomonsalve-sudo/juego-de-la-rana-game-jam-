@@ -29,6 +29,7 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 			_dar = false;
 			
 			show_debug_message("moscas: " + string(global._moscas))
+			show_debug_message("obj de control alcansado: " + string(y))
 			
 		}
 		else{

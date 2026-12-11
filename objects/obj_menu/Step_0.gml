@@ -22,7 +22,8 @@ else{
 	
 	instance_deactivate_object(obj_rana);
 	instance_deactivate_object(obj_controlador_moscas);
-	instance_deactivate_object(obj_barra_lansamiento)
+	instance_deactivate_object(obj_barra_lansamiento);
+	instance_deactivate_object(obj_caida_rana);
 	
 }
 

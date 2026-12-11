@@ -35,9 +35,9 @@ switch(_estado_rana){
 
             _velocidad_y = 0;
             _saltos_restantes = global._saltos_estra;
+			
+            _velocidad_caida_bonus = 5;
 
-            //global.lansamiento_confirmado = false;
-            //global.vuelo_completado = false;
             _estado_rana = FASE_PREPARACION;
 
         }
@@ -160,8 +160,9 @@ switch(_estado_rana){
     
 	_velocidad_y *= exp(-_resistencia_aire * _dt); // Aplicar resistencia del aire
     _velocidad_y += _gravedad * _dt; // Aplicar gravedad
-
-    y += _velocidad_y * _dt; // Actualizar posicion
+	_velocidad_caida_bonus += _velocidad_caida_bonus * 0.01
+	
+    y += (_velocidad_y * _dt) + _velocidad_caida_bonus; // Actualizar posicion
 
     if(y >= _inicio_y){
 		

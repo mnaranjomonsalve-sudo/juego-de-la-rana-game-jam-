@@ -29,8 +29,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Sprite",
-    "path":"folders/Sprite.yy",
+    "name":"Moscas",
+    "path":"folders/Sprite/Moscas.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

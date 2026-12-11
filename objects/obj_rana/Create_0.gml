@@ -46,6 +46,7 @@ _gravedad = 900; // gravedad
 _salto_extra = 0.90; // Fuerza conservada por cada salto adicional
 
 _velocidad_y = 0;
+_velocidad_caida_bonus = 5;
 _fuerza_inicial = 0;
 _resistencia_aire = 0;
 
