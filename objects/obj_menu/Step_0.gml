@@ -28,7 +28,7 @@ else{
 
 #endregion
 #region permite moverse entre las opciones y tambien comprarlas
-#region permite moverse entre las opciones y tambien comprarlas
+
 if(_menu == true){
 	
 	var _movx = keyboard_check_pressed(vk_right) - keyboard_check_pressed(vk_left)
@@ -40,7 +40,6 @@ if(_menu == true){
 		_columna_actual = clamp(_columna_actual, 0, 3)
 		
 	}
-	
 	if (_movy != 0) {
 		
 		_fila_actual += _movy;
@@ -58,14 +57,52 @@ if(_menu == true){
 	
 	if(keyboard_check_pressed(vk_space) or keyboard_check_pressed(ord("Z"))){
 		
-		if(_nivel >= _nivel_max){exit;}
+		if(_nivel >= _nivel_max){
+			
+			audio_play_sound(sfx_menu_error, 15, false);
+			exit;
+			
+		}
+		if(_indice == RECUPERAR_BONUS){
+			
+			var _todos = true;
+				
+			with(obj_registros){
+				
+				if(_bonus == false){
+					
+					_todos = false;
+				
+				}
+				
+			}
+			
+			if(_todos = true){
+					
+				audio_play_sound(sfx_menu_error, 15, false);
+				exit
+					
+			}
+			
+			if(global._moscas >= _precio){
+				
+				audio_play_sound(sfx_menu_comprar, 15, false);
+				
+				global._moscas -= _precio;
+				
+				with(obj_registros){_bonus = true;} // Recuperar bonus
+			
+			}
+			else{audio_play_sound(sfx_menu_error, 15, false);}
 		
-		if(global._moscas >= _precio){
+		}
+		else if(global._moscas >= _precio){
+			
+			audio_play_sound(sfx_menu_comprar, 15, false);
 			
 			global._moscas -= _precio;
 			_mejoras[_fila_actual -1][_columna_actual][PRECIO] = floor(_precio * 1.10);
-			
-			if(_indice != RECUPERAR_BONUS){_mejoras[_fila_actual -1][_columna_actual][NIVEL] ++;}
+			_mejoras[_fila_actual -1][_columna_actual][NIVEL] ++;
 			
 			#region Aplicar mejora
 			
@@ -95,17 +132,6 @@ if(_menu == true){
 				
 				break;
 				
-				case RECUPERAR_BONUS:
-				
-				var _todos = true;
-				
-				with(obj_registros){if(_bonus == false){_todos = false;}}
-				if(_todos = true){exit}
-				
-				with(obj_registros){_bonus = true;} // Recuperar bonus
-				
-				break;
-				
 				case RECOLECTOR:
 				
 				global.moscas_extra += 0.1; // Aumentar moscas
@@ -129,6 +155,7 @@ if(_menu == true){
 #endregion
 			
 		}
+		else{audio_play_sound(sfx_menu_error, 15, false);}
 		
 	}
 
@@ -136,3 +163,5 @@ if(_menu == true){
 	
 }
 else{_fila_actual = 1; _columna_actual = 0;}
+
+#endregion
