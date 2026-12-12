@@ -38,12 +38,10 @@ global._aerodinamica = 1; // Reduce la resistencia a la _gravedad
 global._saltos_estra = 0; // Saltos adicionales disponibles
 
 #endregion
-
-
-#region configuracion isica
+#region configuracion Fisica
 
 _gravedad = 900; // gravedad
-_salto_extra = 0.90; // Fuerza conservada por cada salto adicional
+_salto_extra = 0.60; // Fuerza conservada por cada salto adicional
 
 _velocidad_y = 0;
 _velocidad_caida_bonus = 5;
@@ -53,5 +51,10 @@ _resistencia_aire = 0;
 _inicio_y = y;
 
 _saltos_restantes = global._saltos_estra; // cuantos saltos le quedan a la rana en este salto
+
+#endregion
+#region // vairable de la musica
+
+_reproducir_croar = true;
 
 #endregion

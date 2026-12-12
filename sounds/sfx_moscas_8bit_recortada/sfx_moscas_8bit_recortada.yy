@@ -1,18 +1,18 @@
 {
   "$GMSound":"v2",
-  "%Name":"sfx_moscas_recolectar",
+  "%Name":"sfx_moscas_8bit_recortada",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
   },
   "bitDepth":0,
   "channelFormat":1,
-  "compression":0,
+  "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.7047619,
+  "duration":0.6029932,
   "exportDir":"",
-  "name":"sfx_moscas_recolectar",
+  "name":"sfx_moscas_8bit_recortada",
   "parent":{
     "name":"Moscas",
     "path":"folders/Musica y efecto/Moscas.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sfx_moscas_recolectar.wav",
+  "soundFile":"sfx_moscas_8bit_recortada.wav",
   "volume":1.0,
 }

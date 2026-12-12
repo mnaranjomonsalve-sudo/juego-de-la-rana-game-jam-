@@ -19,6 +19,21 @@ switch(_estado_rana){
 		}
 		
 		#endregion
+		#region rproduci el sonido de craor de la rana
+		
+		if(image_index >= image_number - 1 and _reproducir_croar = true){
+			
+			var _tono = random_range(0.90, 1.50);
+			var _volumen = random_range(0.85, 1.50);
+			
+			audio_play_sound(sfx_rana_croar, 15, false, _volumen, 0, _tono);
+			
+			_reproducir_croar = false;
+			
+		}
+		else{_reproducir_croar = true}
+		
+		#endregion
 		#region Cuando se confirma el salto
         if(global.lansamiento_confirmado == true){
 
@@ -66,6 +81,12 @@ switch(_estado_rana){
 
             _velocidad_y = -_fuerza_inicial; // Aplicar impulso inicial
             _estado_rana = FASE_SALTO;
+			
+			#region sonido del salto
+			
+			audio_play_sound(sfx_rana_salto, 15, false);
+			
+			#endregion
 
         }
 		#endregion
@@ -127,6 +148,12 @@ switch(_estado_rana){
 	#endregion
 	#region hace los multiples saltos al terminar la animacion
     if(image_index >= image_number - 1){
+		
+		#region El sonido del salto
+		
+		audio_play_sound(sfx_rana_salto, 15, false);
+		
+		#endregion
 		
 		image_speed = 0;
 		if(sprite_index != _animacion_salto){sprite_index = _animacion_salto}
@@ -192,6 +219,12 @@ switch(_estado_rana){
 	#region reinicia al aterrisar
     
 	if(image_index >= image_number - 1){
+		
+		#region sonido del aterrisaje
+			
+		audio_play_sound(sfx_rana_aterrisa, 15, false);
+		
+		#endregion
 		
 		image_speed = 0;
 		

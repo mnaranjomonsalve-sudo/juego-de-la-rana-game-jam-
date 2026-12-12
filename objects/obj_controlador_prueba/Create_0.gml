@@ -1,1 +1,3 @@
 #macro PRUEBA true
+
+randomize();

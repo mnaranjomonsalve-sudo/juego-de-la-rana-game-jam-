@@ -23,7 +23,6 @@ else{
 	instance_deactivate_object(obj_rana);
 	instance_deactivate_object(obj_controlador_moscas);
 	instance_deactivate_object(obj_barra_lansamiento);
-	instance_deactivate_object(obj_caida_rana);
 	
 }
 
@@ -51,14 +50,15 @@ if(_menu == true){
 	
 	#region efecto de las mejoras
 	
+	var _mejora_selecionada = _mejoras[_fila_actual - 1][_columna_actual];
+	var _precio = _mejora_selecionada[PRECIO]
+	var _nivel = _mejora_selecionada[NIVEL]
+	var _nivel_max = _mejora_selecionada[NIVL_MAX]
+	var _indice = _mejora_selecionada[INDICE]
+	
 	if(keyboard_check_pressed(vk_space) or keyboard_check_pressed(ord("Z"))){
 		
-		var _mejora_selecionada = _mejoras[_fila_actual - 1][_columna_actual];
-		var _precio = _mejora_selecionada[PRECIO]
-		var _nivel = _mejora_selecionada[NIVEL]
-		var _indice = _mejora_selecionada[INDICE]
-		
-		if(_nivel >= 11){exit;}
+		if(_nivel >= _nivel_max){exit;}
 		
 		if(global._moscas >= _precio){
 			
