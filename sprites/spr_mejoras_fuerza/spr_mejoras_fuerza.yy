@@ -14,8 +14,8 @@
   "frames":[
     {"$GMSpriteFrame":"v1","%Name":"36223053-feec-42bd-821b-18efa972b40e","name":"36223053-feec-42bd-821b-18efa972b40e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
-  "gridX":8,
-  "gridY":8,
+  "gridX":2,
+  "gridY":2,
   "height":80,
   "HTile":false,
   "layers":[

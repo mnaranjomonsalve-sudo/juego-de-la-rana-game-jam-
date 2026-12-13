@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_moscas",
-    "path":"sprites/spr_moscas/spr_moscas.yy",
+    "name":"spr_moscas_dinero",
+    "path":"sprites/spr_moscas_dinero/spr_moscas_dinero.yy",
   },
   "spriteMaskId":null,
   "visible":true,

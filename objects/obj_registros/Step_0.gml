@@ -22,6 +22,8 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 	
 	if(_altura_rana < y and _dar == true){
 		
+		_moscas = false
+		
 		var _tono = random_range(0.90, 1.50);
 		var _volumen = random_range(0.85, 1.50);
 			
@@ -47,6 +49,7 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 		}
 		
 	}
+	if(global.lansamiento_confirmado = false){_moscas = true;}
 	
 }
 else if(global.lansamiento_confirmado == false){
