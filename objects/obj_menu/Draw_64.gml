@@ -1,5 +1,11 @@
 if(_menu == true){
 	
+	draw_set_alpha(1);
+	draw_set_color(c_white);
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+	draw_set_font(fon_txt_bold);
+	
 	#region Varible locales
 
 	var _ancho_marco = 85;

@@ -1,1 +1,1 @@
-room_goto(roo_game);
+room_goto(roo_controles);
