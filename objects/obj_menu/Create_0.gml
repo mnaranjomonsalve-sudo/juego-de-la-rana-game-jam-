@@ -27,6 +27,24 @@ _columna_actual = 0;
 _mejoras = [
 	[
 		[spr_mejoras_fuerza, 40, 1, "Strength: Increase the power of each launch.", 0, 11],
+		[spr_mejoras_elasticidad, 100, 1, "Elasticity: Good launches give the frog more power.", 1, 7],
+		[spr_mejoras_aherodinamica, 160, 1, "Aerodynamics: Lose less speed while flying.", 2, 8],
+		[spr_mejoras_saltosextra, 500, 1, "Extra Jumps: Jump again while falling.", 3, 4]
+	],
+	[
+		[spr_mejoras_bonus, 1500, 1, "Bonus Reset: Get checkpoint bonuses again.", 4, 2],
+		[spr_mejoras_moscas, 300, 1, "Fly Collector: Earn more flies from checkpoints.", 5, 8],
+		[spr_mejoras_barra, 250, 1, "Reflexes: Make the launch bar move slower.", 6, 7],
+		[spr_mejoras_mas_bonus, 250, 1, "More Bonus: Get bigger first-time rewards.", 7, 8]
+	]
+];
+
+#endregion
+/*
+
+_mejoras = [
+	[
+		[spr_mejoras_fuerza, 40, 1, "Strength: Increase the power of each launch.", 0, 11],
 		[spr_mejoras_elasticidad, 100, 1, "Elasticity: Good launches give the frog more power.", 1, 11],
 		[spr_mejoras_aherodinamica, 160, 1, "Aerodynamics: Lose less speed while flying.", 2, 11],
 		[spr_mejoras_saltosextra, 500, 1, "Extra Jumps: Jump again while falling.", 3, 4]
@@ -38,5 +56,3 @@ _mejoras = [
 		[spr_mejoras_mas_bonus, 1500, 1, "More Bonus: Get bigger first-time rewards.", 7, 11]
 	]
 ];
-
-#endregion

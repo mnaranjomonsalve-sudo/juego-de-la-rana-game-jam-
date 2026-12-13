@@ -41,7 +41,7 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 		}
 		else{
 			
-			global._moscas += _valor + global.moscas_extra;
+			global._moscas += floor(_valor + global.moscas_extra);
 			_dar = false;
 			
 			show_debug_message("moscas: " + string(global._moscas))
@@ -49,12 +49,12 @@ if(global.lansamiento_confirmado == true and obj_rana._velocidad_y <= 0){
 		}
 		
 	}
-	if(global.lansamiento_confirmado = false){_moscas = true;}
 	
 }
 else if(global.lansamiento_confirmado == false){
 	
 	_dar = true;
+	_moscas = true;
 	
 }
 

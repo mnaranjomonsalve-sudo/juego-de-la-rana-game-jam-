@@ -19,8 +19,7 @@
   "height":256,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"425c3d6a-a6c2-48aa-b148-3381b0ebf046","blendMode":0,"displayName":"manchas","isLocked":false,"name":"425c3d6a-a6c2-48aa-b148-3381b0ebf046","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"15d24b66-453a-46a7-bb9d-008928401cb9","blendMode":0,"displayName":"default","isLocked":false,"name":"15d24b66-453a-46a7-bb9d-008928401cb9","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"66fd9779-50d8-4edf-9a4c-6152e96b446c","blendMode":0,"displayName":"default","isLocked":false,"name":"66fd9779-50d8-4edf-9a4c-6152e96b446c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_luna",
   "nineSlice":null,
